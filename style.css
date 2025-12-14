@@ -43,15 +43,14 @@ h3{
 }
 .reveal{
     position: relative;
-    transform: translateY(150px);
+    transform: translateY(150px); /* initial; JS will override */
     opacity: 0;
-    transition: 1s all ease;
-  }
-  
-  .reveal.active{
-    transform: translateY(0);
+    transition: 600ms transform ease, 600ms opacity ease;
+}
+.reveal.active{
+    transform: translateY(0); /* JS will override with translate3d */
     opacity: 1;
-  }
+}
 .text{
     font-family: 'Quicksand', sans-serif;
     font-size: var(--text-size);
@@ -183,6 +182,10 @@ a:hover{
     background-size: cover;
     background-position: center;
 }
+.home-img.reveal { will-change: transform, opacity; }
+@media (max-width:1000px){
+    .home-img-sm.reveal { will-change: transform, opacity; }
+}
 .home-img-sm{
     display: none;
     width: 100%;
@@ -205,6 +208,7 @@ a:hover{
     #home-img-lg{
         display: none;
     }
+    .home-img-sm.reveal { will-change: transform, opacity; }
 }
 
 /* <===================TIMELINE===================> */
@@ -475,4 +479,18 @@ footer{
 footer h2{
     font-size: 2Srem;
     font-weight: normal;
+}
+
+.reveal{
+    position: relative;
+    transform: translateY(150px);
+    opacity: 0;
+    transition: 600ms transform ease, 600ms opacity ease;
+}
+.reveal.active{
+    transform: translateY(0);
+    opacity: 1;
+}
+@media (max-width: 600px){
+    .reveal{ transform: translateY(80px); }
 }
